@@ -1,0 +1,82 @@
+STATIC CODE ANALYSIS
+Source: samples/simple_order_management_fixed.py   Rules: rules/numeric.dsl
+
+[PASS ] FUNCTION Order.calculate_tax
+         -> ditemukan di baris 31
+[PASS ] Order.calculate_tax: PARAM tax_rate TYPE float
+         -> anotasi float
+[PASS ] Order.calculate_tax: VARIABLE tax TYPE float
+         -> tipe: float
+[PASS ] Order.calculate_tax: RETURN TYPE float
+         -> return bertipe float
+[PASS ] Order.calculate_tax: REQUIRE NUMERIC OPERANDS
+         -> 1 operator aritmetika, semua operand numerik
+[PASS ] CALL Order.calculate_tax: ARG 1 TYPE float  (baris 50)
+         -> 0.11 bertipe float
+[PASS ] FUNCTION Order.apply_discount
+         -> ditemukan di baris 25
+[PASS ] Order.apply_discount: PARAM percentage TYPE float
+         -> anotasi float
+[PASS ] Order.apply_discount: VARIABLE discount TYPE float
+         -> tipe: float
+[PASS ] Order.apply_discount: RETURN TYPE float
+         -> return bertipe float
+[PASS ] Order.apply_discount: REQUIRE NUMERIC OPERANDS
+         -> 3 operator aritmetika, semua operand numerik
+[PASS ] CALL Order.apply_discount: ARG 1 TYPE float  (baris 47)
+         -> discount bertipe float
+[PASS ] FUNCTION OrderService.process_order
+         -> ditemukan di baris 45
+[PASS ] OrderService.process_order: PARAM discount TYPE float
+         -> anotasi float
+[PASS ] OrderService.process_order: VARIABLE final_price TYPE float
+         -> tipe: float
+[PASS ] OrderService.process_order: VARIABLE tax TYPE float
+         -> tipe: float
+[PASS ] OrderService.process_order: RETURN TYPE float
+         -> return bertipe float
+[PASS ] OrderService.process_order: REQUIRE NUMERIC OPERANDS
+         -> 1 operator aritmetika, semua operand numerik
+[PASS ] CALL OrderService.process_order: ARG 2 TYPE float  (baris 88)
+         -> 10 bertipe int (int diterima sebagai float)
+[PASS ] FUNCTION calculate_bulk_price
+         -> ditemukan di baris 72
+[PASS ] calculate_bulk_price: PARAM discount TYPE float
+         -> anotasi float
+[PASS ] calculate_bulk_price: VARIABLE total TYPE float
+         -> tipe: float
+[PASS ] calculate_bulk_price: RETURN TYPE float
+         -> return bertipe float
+[PASS ] calculate_bulk_price: REQUIRE NUMERIC OPERANDS
+         -> 3 operator aritmetika, semua operand numerik
+[PASS ] FUNCTION Product.__init__
+         -> ditemukan di baris 2
+[PASS ] Product.__init__: PARAM product_id TYPE int
+         -> anotasi int
+[PASS ] Product.__init__: PARAM price TYPE float
+         -> anotasi float
+[PASS ] CALL Product: ARG 1 TYPE int  (baris 83)
+         -> 101 bertipe int
+[PASS ] CALL Product: ARG 1 TYPE int  (baris 84)
+         -> 102 bertipe int
+[PASS ] CALL Product: ARG 3 TYPE float  (baris 83)
+         -> 7500000 bertipe int (int diterima sebagai float)
+[PASS ] CALL Product: ARG 3 TYPE float  (baris 84)
+         -> 150000 bertipe int (int diterima sebagai float)
+[PASS ] FUNCTION Order.add_item
+         -> ditemukan di baris 16
+[PASS ] Order.add_item: PARAM quantity TYPE int
+         -> anotasi int
+[PASS ] Order.add_item: REQUIRE NUMERIC OPERANDS
+         -> 2 operator aritmetika, semua operand numerik
+[PASS ] CALL Order.add_item: ARG 2 TYPE int  (baris 86)
+         -> 1 bertipe int
+[PASS ] CALL Order.add_item: ARG 2 TYPE int  (baris 87)
+         -> 2 bertipe int
+[PASS ] FUNCTION OrderService.find_order
+         -> ditemukan di baris 53
+[PASS ] OrderService.find_order: PARAM order_id TYPE int
+         -> anotasi int
+
+Passed: 38/38
+Final result: 38/38 rules passed (FAIL: 0, ERROR: 0)

@@ -1,0 +1,12 @@
+STATIC CODE ANALYSIS
+Source: simple_order_management.py   Rules: samples/error.dsl
+
+[ERROR] FUNCTION hitung_pajak
+         -> fungsi tidak ditemukan di source code
+[ERROR] hitung_pajak: PARAM rate TYPE float
+         -> tidak dapat dievaluasi: fungsi tidak ditemukan di source code
+[ERROR] hitung_pajak: RETURN TYPE float
+         -> tidak dapat dievaluasi: fungsi tidak ditemukan di source code
+
+Passed: 0/3
+Final result: 0/3 rules passed (FAIL: 0, ERROR: 3)

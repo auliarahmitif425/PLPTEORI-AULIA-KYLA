@@ -1,0 +1,10 @@
+$ python -m pyflakes simple_order_management.py
+simple_order_management.py:65:27: undefined name 'order_status'
+
+$ python -m mypy simple_order_management.py --check-untyped-defs
+simple_order_management.py:11: error: Need type annotation for "items" (hint: "items: list[<type>] = ...")  [var-annotated]
+simple_order_management.py:48: error: Argument 1 to "calculate_tax" of "Order" has incompatible type "str"; expected "float"  [arg-type]
+simple_order_management.py:65: error: Name "order_status" is not defined  [name-defined]
+simple_order_management.py:75: error: Incompatible types in assignment (expression has type "float", variable has type "int")  [assignment]
+simple_order_management.py:76: error: Unsupported operand types for + ("str" and "int")  [operator]
+Found 5 errors in 1 file (checked 1 source file)

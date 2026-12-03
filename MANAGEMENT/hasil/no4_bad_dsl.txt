@@ -1,0 +1,8 @@
+STATIC CODE ANALYSIS
+Source: simple_order_management.py   Rules: samples/bad.dsl
+
+[ERROR] parsing file DSL
+         -> Syntax error DSL: token 'string' tidak diharapkan (diharapkan: NUMTYPE) (baris 2, kolom 25)
+
+Passed: 0/1
+Final result: 0/1 rules passed (FAIL: 0, ERROR: 1)

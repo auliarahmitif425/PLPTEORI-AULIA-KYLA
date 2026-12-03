@@ -1,0 +1,214 @@
+start
+  check_statement
+    function_check
+      Order.calculate_tax
+      func_requirement
+        param_rule
+          tax_rate
+          float
+      func_requirement
+        variable_rule
+          tax
+          float
+      func_requirement
+        return_rule	float
+      func_requirement
+        operator_rule
+  check_statement
+    call_check
+      Order.calculate_tax
+      call_requirement
+        arg_rule
+          1
+          float
+  check_statement
+    function_check
+      Order.apply_discount
+      func_requirement
+        param_rule
+          percentage
+          float
+      func_requirement
+        variable_rule
+          discount
+          float
+      func_requirement
+        return_rule	float
+      func_requirement
+        operator_rule
+  check_statement
+    call_check
+      Order.apply_discount
+      call_requirement
+        arg_rule
+          1
+          float
+  check_statement
+    function_check
+      OrderService.process_order
+      func_requirement
+        param_rule
+          discount
+          float
+      func_requirement
+        variable_rule
+          final_price
+          float
+      func_requirement
+        variable_rule
+          tax
+          float
+      func_requirement
+        return_rule	float
+      func_requirement
+        operator_rule
+  check_statement
+    call_check
+      OrderService.process_order
+      call_requirement
+        arg_rule
+          2
+          float
+  check_statement
+    function_check
+      calculate_bulk_price
+      func_requirement
+        param_rule
+          discount
+          float
+      func_requirement
+        variable_rule
+          total
+          float
+      func_requirement
+        return_rule	float
+      func_requirement
+        operator_rule
+  check_statement
+    function_check
+      Product.__init__
+      func_requirement
+        param_rule
+          product_id
+          int
+      func_requirement
+        param_rule
+          price
+          float
+  check_statement
+    call_check
+      Product
+      call_requirement
+        arg_rule
+          1
+          int
+      call_requirement
+        arg_rule
+          3
+          float
+  check_statement
+    function_check
+      Order.add_item
+      func_requirement
+        param_rule
+          quantity
+          int
+      func_requirement
+        operator_rule
+  check_statement
+    call_check
+      Order.add_item
+      call_requirement
+        arg_rule
+          2
+          int
+  check_statement
+    function_check
+      OrderService.find_order
+      func_requirement
+        param_rule
+          order_id
+          int
+
+STATIC CODE ANALYSIS
+Source: simple_order_management.py   Rules: rules/numeric.dsl
+
+[PASS ] FUNCTION Order.calculate_tax
+         -> ditemukan di baris 29
+[PASS ] Order.calculate_tax: PARAM tax_rate TYPE float
+         -> anotasi float
+[PASS ] Order.calculate_tax: VARIABLE tax TYPE float
+         -> tipe: float
+[PASS ] Order.calculate_tax: RETURN TYPE float
+         -> return bertipe float
+[PASS ] Order.calculate_tax: REQUIRE NUMERIC OPERANDS
+         -> 1 operator aritmetika, semua operand numerik
+[FAIL ] CALL Order.calculate_tax: ARG 1 TYPE float  (baris 48)
+         -> argumen "0.11" bertipe str, diharapkan float
+[PASS ] FUNCTION Order.apply_discount
+         -> ditemukan di baris 23
+[PASS ] Order.apply_discount: PARAM percentage TYPE float
+         -> anotasi float
+[PASS ] Order.apply_discount: VARIABLE discount TYPE float
+         -> tipe: float
+[PASS ] Order.apply_discount: RETURN TYPE float
+         -> return bertipe float
+[PASS ] Order.apply_discount: REQUIRE NUMERIC OPERANDS
+         -> 3 operator aritmetika, semua operand numerik
+[PASS ] CALL Order.apply_discount: ARG 1 TYPE float  (baris 45)
+         -> discount bertipe float
+[PASS ] FUNCTION OrderService.process_order
+         -> ditemukan di baris 43
+[PASS ] OrderService.process_order: PARAM discount TYPE float
+         -> anotasi float
+[PASS ] OrderService.process_order: VARIABLE final_price TYPE float
+         -> tipe: float
+[PASS ] OrderService.process_order: VARIABLE tax TYPE float
+         -> tipe: float
+[PASS ] OrderService.process_order: RETURN TYPE float
+         -> return bertipe float
+[PASS ] OrderService.process_order: REQUIRE NUMERIC OPERANDS
+         -> 1 operator aritmetika, semua operand numerik
+[PASS ] CALL OrderService.process_order: ARG 2 TYPE float  (baris 86)
+         -> 10 bertipe int (int diterima sebagai float)
+[PASS ] FUNCTION calculate_bulk_price
+         -> ditemukan di baris 70
+[PASS ] calculate_bulk_price: PARAM discount TYPE float
+         -> anotasi float
+[ERROR] calculate_bulk_price: VARIABLE total TYPE float
+         -> baris 73: tipe tidak dapat disimpulkan secara statis; baris 75: tipe tidak dapat disimpulkan secara statis
+[FAIL ] calculate_bulk_price: RETURN TYPE float
+         -> baris 76: return bertipe str, diharapkan float
+[FAIL ] calculate_bulk_price: REQUIRE NUMERIC OPERANDS
+         -> baris 76: operator '+' pada (str, unknown) bukan numerik
+[PASS ] FUNCTION Product.__init__
+         -> ditemukan di baris 2
+[PASS ] Product.__init__: PARAM product_id TYPE int
+         -> anotasi int
+[PASS ] Product.__init__: PARAM price TYPE float
+         -> anotasi float
+[PASS ] CALL Product: ARG 1 TYPE int  (baris 81)
+         -> 101 bertipe int
+[PASS ] CALL Product: ARG 1 TYPE int  (baris 82)
+         -> 102 bertipe int
+[PASS ] CALL Product: ARG 3 TYPE float  (baris 81)
+         -> 7500000 bertipe int (int diterima sebagai float)
+[PASS ] CALL Product: ARG 3 TYPE float  (baris 82)
+         -> 150000 bertipe int (int diterima sebagai float)
+[PASS ] FUNCTION Order.add_item
+         -> ditemukan di baris 14
+[PASS ] Order.add_item: PARAM quantity TYPE int
+         -> anotasi int
+[PASS ] Order.add_item: REQUIRE NUMERIC OPERANDS
+         -> 2 operator aritmetika, semua operand numerik
+[PASS ] CALL Order.add_item: ARG 2 TYPE int  (baris 84)
+         -> 1 bertipe int
+[PASS ] CALL Order.add_item: ARG 2 TYPE int  (baris 85)
+         -> 2 bertipe int
+[PASS ] FUNCTION OrderService.find_order
+         -> ditemukan di baris 51
+[PASS ] OrderService.find_order: PARAM order_id TYPE int
+         -> anotasi int
+
+Passed: 34/38
+Final result: 34/38 rules passed (FAIL: 3, ERROR: 1)

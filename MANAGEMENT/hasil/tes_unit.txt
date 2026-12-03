@@ -1,0 +1,37 @@
+test_no_matching_call_is_error (test_pipeline.TestCallSites.test_no_matching_call_is_error) ... ok
+test_one_row_per_call_site (test_pipeline.TestCallSites.test_one_row_per_call_site) ... ok
+test_qualified_target_matches_receiver_class (test_pipeline.TestCallSites.test_qualified_target_matches_receiver_class) ... ok
+test_fixed_code_all_pass (test_pipeline.TestEndToEnd.test_fixed_code_all_pass) ... ok
+test_original_code_matches_no3 (test_pipeline.TestEndToEnd.test_original_code_matches_no3) ... ok
+test_sample_dsl_files (test_pipeline.TestEndToEnd.test_sample_dsl_files) ... ok
+test_syntax_error_inputs (test_pipeline.TestEndToEnd.test_syntax_error_inputs) ... ok
+test_tree_option (test_pipeline.TestEndToEnd.test_tree_option) ... ok
+test_variable_int_to_float_allowed (test_pipeline.TestEndToEnd.test_variable_int_to_float_allowed) ... ok
+test_error_status_when_unknown (test_pipeline.TestEvaluatorFourVariations.test_error_status_when_unknown) ... ok
+test_missing_and_ambiguous_function (test_pipeline.TestEvaluatorFourVariations.test_missing_and_ambiguous_function) ... ok
+test_operator_salah (test_pipeline.TestEvaluatorFourVariations.test_operator_salah) ... ok
+test_parameter_salah (test_pipeline.TestEvaluatorFourVariations.test_parameter_salah) ... ok
+test_program_benar (test_pipeline.TestEvaluatorFourVariations.test_program_benar) ... ok
+test_return_hilang (test_pipeline.TestEvaluatorFourVariations.test_return_hilang) ... ok
+test_widening_and_narrowing (test_pipeline.TestEvaluatorFourVariations.test_widening_and_narrowing) ... ok
+test_rule_objects (test_pipeline.TestInterpreter.test_rule_objects) ... ok
+test_error_location (test_pipeline.TestLarkParser.test_error_location) ... ok
+test_invalid_numtype (test_pipeline.TestLarkParser.test_invalid_numtype) ... ok
+test_requirement_required (test_pipeline.TestLarkParser.test_requirement_required) ... ok
+test_valid (test_pipeline.TestLarkParser.test_valid) ... ok
+test_call_sites (test_pipeline.TestTreeSitterAndExtractor.test_call_sites) ... ok
+test_cst_built (test_pipeline.TestTreeSitterAndExtractor.test_cst_built) ... ok
+test_extraction (test_pipeline.TestTreeSitterAndExtractor.test_extraction) ... ok
+test_int_float_inference (test_pipeline.TestTreeSitterAndExtractor.test_int_float_inference) ... ok
+test_loop_variable_from_generic (test_pipeline.TestTreeSitterAndExtractor.test_loop_variable_from_generic) ... ok
+test_self_attribute_and_call_return (test_pipeline.TestTreeSitterAndExtractor.test_self_attribute_and_call_return) ... ok
+test_bad_dsl_ditolak_parser (test_rules_gabungan.TestContohUji.test_bad_dsl_ditolak_parser) ... ok
+test_error_dsl_fungsi_tidak_ada (test_rules_gabungan.TestContohUji.test_error_dsl_fungsi_tidak_ada) ... ok
+test_metode_bernama_sama_dibedakan (test_rules_gabungan.TestNumericDsl.test_metode_bernama_sama_dibedakan) ... ok
+test_source_asli (test_rules_gabungan.TestNumericDsl.test_source_asli) ... ok
+test_source_perbaikan_semua_pass (test_rules_gabungan.TestNumericDsl.test_source_perbaikan_semua_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.237s
+
+OK
